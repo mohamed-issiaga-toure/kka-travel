@@ -77,9 +77,9 @@ export function Footer({ data, labels }: FooterProps) {
 
           <FooterColumn title={labels.navigation}>
             <FooterLink href="/">{labels.home}</FooterLink>
-            <FooterLink href="/about">{labels.about}</FooterLink>
-            <FooterLink href="/services">{labels.services}</FooterLink>
-            <FooterLink href="/booking">{labels.booking}</FooterLink>
+           {/*  <FooterLink href="/about">{labels.about}</FooterLink>*/}
+           {/* <FooterLink href="/services">{labels.services}</FooterLink>*/}
+            {/*<FooterLink href="/booking">{labels.booking}</FooterLink>*/}
             <FooterLink href="/contact">{labels.contact}</FooterLink>
           </FooterColumn>
 

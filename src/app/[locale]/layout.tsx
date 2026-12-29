@@ -29,8 +29,8 @@ export default async function LocaleLayout({
   const site = SiteSchema.parse(siteData)
   const [messages, footerT, navT] = await Promise.all([
     getMessages(),
-    getTranslations({ locale, namespace: "footer" }),
-    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale: activeLocale, namespace: "footer" }),
+    getTranslations({ locale: activeLocale, namespace: "nav" }),
   ])
   const email =
     typeof site.contacts.primaryEmail === "string"
@@ -62,8 +62,10 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <MotionProvider>
-        {children}
-        <Footer data={footerData} labels={footerLabels} />
+        <div className="flex min-h-dvh flex-col">
+          <div className="flex-1">{children}</div>
+          <Footer data={footerData} labels={footerLabels} />
+        </div>
         <WhatsAppButton phone={whatsappPhone} label={navT("whatsapp")} />
       </MotionProvider>
     </NextIntlClientProvider>
