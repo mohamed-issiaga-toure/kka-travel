@@ -1,0 +1,65 @@
+[
+  {
+    "id": "los-islands-weekend",
+    "slug": "week-end-iles-de-loos",
+    "name": { "fr": "Week-end aux Îles de Loos", "en": "Weekend in the Loos Islands" },
+    "destinationSlug": "iles-de-loos",
+    "durationDays": 3,
+    "price": 150,
+    "priceLabel": { "fr": "150 €", "en": "€150" },
+    "status": { "fr": "Démo", "en": "Demo" },
+    "requiresConfirmation": false,
+    "example": true
+  },
+  {
+    "id": "fouta-hike",
+    "slug": "randonnee-fouta-djallon",
+    "name": { "fr": "Randonnée au Fouta Djallon", "en": "Hiking in Fouta Djallon" },
+    "destinationSlug": "fouta-djallon",
+    "durationDays": 4,
+    "price": 350,
+    "priceLabel": { "fr": "350 €", "en": "€350" },
+    "status": { "fr": "Démo", "en": "Demo" },
+    "requiresConfirmation": false,
+    "example": true
+  },
+  {
+    "id": "marrakech-escape",
+    "slug": "escapade-marrakech",
+    "name": { "fr": "Escapade à Marrakech", "en": "Marrakech getaway" },
+    "destinationSlug": "marrakech",
+    "durationDays": 5,
+    "price": 890,
+    "priceLabel": { "fr": "890 €", "en": "€890" },
+    "status": { "fr": "Démo", "en": "Demo" },
+    "requiresConfirmation": false,
+    "example": true
+  },
+  {
+    "id": "dubai-honeymoon",
+    "slug": "lune-de-miel-dubai",
+    "name": { "fr": "Lune de miel à Dubaï", "en": "Honeymoon in Dubai" },
+    "destinationSlug": "dubai",
+    "durationDays": 6,
+    "price": 1450,
+    "priceLabel": { "fr": "1 450 €", "en": "€1,450" },
+    "status": { "fr": "Démo", "en": "Demo" },
+    "requiresConfirmation": false,
+    "example": true
+  },
+  {
+    "id": "china-dubai-business",
+    "slug": "voyage-affaires-chine-dubai",
+    "name": {
+      "fr": "[À CONFIRMER] Pack Voyage d'Affaires Chine / Dubaï",
+      "en": "[À CONFIRMER] China / Dubai Business Travel Package"
+    },
+    "destinationSlug": "chine",
+    "durationDays": null,
+    "price": null,
+    "priceLabel": { "fr": "Sur devis", "en": "On request" },
+    "status": { "fr": "[À CONFIRMER]", "en": "[À CONFIRMER]" },
+    "requiresConfirmation": true,
+    "example": true
+  }
+]

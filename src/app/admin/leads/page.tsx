@@ -1,6 +1,8 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
+// Gère le suivi et la mise à jour des demandes reçues.
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -72,7 +74,7 @@ function LeadsInner() {
      
   }, [statusFilter, sourceFilter, priorityFilter, initialLeadId]);
 
-  const openLead = (l: LeadRow) => {
+  const openLead = (l: LeadT) => {
     setSelectedLead(l);
     setDrawerOpen(true);
     // Update URL without reloading

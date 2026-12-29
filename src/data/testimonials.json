@@ -1,0 +1,26 @@
+[
+  {
+    "id": "testimonial-placeholder-1",
+    "author": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "quote": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "testimonial-placeholder-2",
+    "author": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "quote": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "testimonial-placeholder-3",
+    "author": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "quote": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "testimonial-placeholder-4",
+    "author": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "quote": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  }
+]

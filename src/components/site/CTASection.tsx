@@ -1,164 +1,86 @@
-"use client"
-
-import { motion } from "framer-motion"
-import Link from "next/link"
-import { ArrowRight, Phone, Sparkles, Clock, ShieldCheck, MessageCircle } from "lucide-react"
+// Section d'appel à l'action finale adaptée à l'identité visuelle, à la navigation localisée et aux données externes.
+import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-interface CTASectionProps {
-  title?: string
-  subtitle?: string
-  primaryHref?: string
-  primaryLabel?: string
-  secondaryHref?: string
-  secondaryLabel?: string
-  phone?: string
-  whatsapp?: string
+export interface CTAAction {
+  text: string
+  href: string
+  variant?: "default" | "outline" | "secondary"
+}
+
+export interface CTAProps {
+  badge?: {
+    text: string
+  }
+  title: string
+  description?: string
+  action: CTAAction
+  withGlow?: boolean
   className?: string
 }
 
 export function CTASection({
-  title = "Ready to discover paradise?",
-  subtitle = "Get a free customised itinerary within 24 hours. No spam, no obligation - just expert local advice from people who know the Himalayas.",
-  primaryHref = "/packages",
-  primaryLabel = "Browse Tour Packages",
-  secondaryHref = "/contact",
-  secondaryLabel = "Talk to an Expert",
-  phone,
-  whatsapp,
+  badge,
+  title,
+  description,
+  action,
+  withGlow = true,
   className,
-}: CTASectionProps) {
+}: CTAProps) {
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden rounded-3xl glass-strong p-8 sm:p-12 lg:p-16",
-        className,
-      )}
-    >
-      {/* Animated background layers */}
-      <div className="absolute inset-0 aurora-animated opacity-60 pointer-events-none" />
-      <div className="absolute inset-0 grid-overlay opacity-30 pointer-events-none" />
+    <section className={cn("w-full overflow-x-hidden px-4 py-12 sm:px-6 sm:py-16 lg:py-20", className)}>
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-5 overflow-hidden rounded-3xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:gap-6 sm:px-10 sm:py-16 lg:py-20">
+        {/* Lueur douce aux couleurs du thème */}
+        {withGlow && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-linear-to-b from-primary/15 via-primary/5 to-transparent blur-2xl"
+          />
+        )}
 
-      {/* Floating orbs */}
-      <motion.div
-        animate={{ y: [0, -20, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -left-16 top-8 size-56 rounded-full bg-primary/20 blur-3xl pointer-events-none"
-      />
-      <motion.div
-        animate={{ y: [0, 20, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute -right-16 bottom-8 size-64 rounded-full bg-accent/20 blur-3xl pointer-events-none"
-      />
+        {/* Badge */}
+        {badge && (
+          <div className="relative z-10">
+            <Badge
+              variant="outline"
+              className="rounded-full border-primary/30 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary"
+            >
+              {badge.text}
+            </Badge>
+          </div>
+        )}
 
-      {/* Decorative top badge */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="relative z-10 mb-6 flex justify-center"
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur-md">
-          <Sparkles className="size-3.5 animate-pulse" />
-          Limited Season Slots - Book Early
-        </span>
-      </motion.div>
-
-      <div className="relative z-10 flex flex-col items-center gap-6 text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5 }}
-          className="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+        {/* Titre */}
+        <h2
+          className="relative z-10 max-w-2xl text-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
         >
-          <span className="gradient-text-mix">{title}</span>
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="max-w-2xl text-base text-muted-foreground sm:text-lg"
-        >
-          {subtitle}
-        </motion.p>
+          {title}
+        </h2>
 
-        {/* Trust indicators row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground"
-        >
-          <span className="flex items-center gap-1.5">
-            <Clock className="size-3.5 text-primary" /> 24-hour turnaround
-          </span>
-          <span className="flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-accent" /> No upfront payment
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Sparkles className="size-3.5 text-rose-300" /> 100% customisable
-          </span>
-        </motion.div>
+        {/* Description */}
+        {description && (
+          <p className="relative z-10 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {description}
+          </p>
+        )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col gap-3 sm:flex-row"
-        >
-          <Button asChild size="lg" className="btn-glow">
-            <Link href={primaryHref}>
-              {primaryLabel} <ArrowRight className="size-4" />
+        {/* Bouton d'action */}
+        <div className="relative z-10 mt-2">
+          <Button
+            asChild
+            size="lg"
+            variant={action.variant ?? "default"}
+            className="gap-2 rounded-xl px-6 font-semibold shadow-sm"
+          >
+            <Link href={action.href}>
+              <span>{action.text}</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href={secondaryHref}>{secondaryLabel}</Link>
-          </Button>
-        </motion.div>
-
-        {/* Contact row */}
-        {(phone || whatsapp) && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground"
-          >
-            {phone && (
-              <a
-                href={`tel:${phone.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
-              >
-                <span className="grid size-7 place-items-center rounded-full bg-primary/10 text-primary">
-                  <Phone className="size-3.5" />
-                </span>
-                <span>
-                  Or call: <span className="font-semibold text-foreground">{phone}</span>
-                </span>
-              </a>
-            )}
-            {whatsapp && (
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-              >
-                <span className="grid size-7 place-items-center rounded-full bg-accent/10 text-accent">
-                  <MessageCircle className="size-3.5" />
-                </span>
-                <span>WhatsApp us</span>
-              </a>
-            )}
-          </motion.div>
-        )}
+        </div>
       </div>
     </section>
   )

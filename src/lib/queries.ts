@@ -2,6 +2,56 @@
 import { db } from '@/lib/db'
 import { parseJSON, safeArray } from '@/lib/types'
 import type { DestinationT, TourPackageT, BlogPostT, TestimonialT, CouponT } from '@/lib/types'
+import siteData from '@/data/site.json'
+import destinationsData from '@/data/destinations.json'
+import packagesData from '@/data/packages.json'
+import servicesData from '@/data/services.json'
+import blogData from '@/data/blog.json'
+import testimonialsData from '@/data/testimonials.json'
+import faqData from '@/data/faq.json'
+import {
+  BlogSchema,
+  DestinationsSchema,
+  FeaturedDestinationSchema,
+  FaqsSchema,
+  PackagesSchema,
+  ServicesSchema,
+  SiteSchema,
+  TestimonialsSchema,
+} from '@/data/schema'
+
+// KKA TRAVEL's public content is validated at the single data-access boundary.
+export function getSiteData() {
+  return SiteSchema.parse(siteData)
+}
+
+export function getDestinationData() {
+  return DestinationsSchema.parse(destinationsData)
+}
+
+export function getFeaturedDestinationData() {
+  return getDestinationData().map((destination) => FeaturedDestinationSchema.parse(destination))
+}
+
+export function getPackageData() {
+  return PackagesSchema.parse(packagesData)
+}
+
+export function getServiceData() {
+  return ServicesSchema.parse(servicesData)
+}
+
+export function getBlogData() {
+  return BlogSchema.parse(blogData)
+}
+
+export function getTestimonialData() {
+  return TestimonialsSchema.parse(testimonialsData)
+}
+
+export function getFaqData() {
+  return FaqsSchema.parse(faqData)
+}
 
 // ============ DESTINATIONS ============
 export async function getAllDestinations(region?: string) {
@@ -191,6 +241,7 @@ export async function getRelatedActivities(slug: string, category: string, limit
     },
     take: limit,
     orderBy: [{ featured: 'desc' }, { order: 'asc' }],
+    include: { destination: true },
   })
   // Fallback to any other activities if not enough in the same category
   if (related.length < limit) {
@@ -201,6 +252,7 @@ export async function getRelatedActivities(slug: string, category: string, limit
       },
       take: limit - related.length,
       orderBy: [{ featured: 'desc' }, { order: 'asc' }],
+      include: { destination: true },
     })
     return [...related, ...more]
   }

@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next"
-
-const BASE = "https://asgaritravels.com"
+import { getSiteData } from "@/lib/queries"
 
 export const dynamic = "force-dynamic"
 
 export default function robots(): MetadataRoute.Robots {
+  const domain = getSiteData().domain
+  const baseUrl = domain === "[À FOURNIR]"
+    ? null
+    : new URL(domain.includes("://") ? domain : `https://${domain}`)
+
   return {
     rules: [
       {
@@ -13,7 +17,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/admin/"],
       },
     ],
-    sitemap: `${BASE}/sitemap.xml`,
-    host: BASE,
+    ...(baseUrl
+      ? {
+          sitemap: new URL("/sitemap.xml", baseUrl).toString(),
+          host: baseUrl.host,
+        }
+      : {}),
   }
 }

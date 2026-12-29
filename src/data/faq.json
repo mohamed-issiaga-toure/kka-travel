@@ -1,0 +1,50 @@
+[
+  {
+    "id": "faq-placeholder-1",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-2",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-3",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-4",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-5",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-6",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-7",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "faq-placeholder-8",
+    "question": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "answer": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  }
+]

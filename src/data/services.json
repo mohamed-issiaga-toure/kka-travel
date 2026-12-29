@@ -1,0 +1,82 @@
+[
+  {
+    "id": "flight-booking",
+    "slug": "billetterie-reservation-vol",
+    "name": { "fr": "Billetterie & réservation de vol", "en": "Flight tickets & booking" },
+    "description": {
+      "fr": "Billets d'avion aux meilleurs tarifs vers toutes destinations.",
+      "en": "Flight tickets at the best fares to destinations worldwide."
+    },
+    "example": false
+  },
+  {
+    "id": "visa-assistance",
+    "slug": "assistance-visa",
+    "name": { "fr": "Assistance visa", "en": "Visa assistance" },
+    "description": {
+      "fr": "Accompagnement et suivi complet pour vos demandes de visa.",
+      "en": "Comprehensive guidance and follow-up for your visa applications."
+    },
+    "example": false
+  },
+  {
+    "id": "hotel-booking",
+    "slug": "reservation-hotel",
+    "name": { "fr": "Réservation d'hôtel", "en": "Hotel booking" },
+    "description": {
+      "fr": "Sélection et réservation d'hôtels en Chine, à Dubaï, en Égypte et à l'international.",
+      "en": "Hotel selection and booking in China, Dubai, Egypt and internationally."
+    },
+    "example": false
+  },
+  {
+    "id": "business-sourcing",
+    "slug": "voyages-affaires-achats-sourcing",
+    "name": { "fr": "Voyages d'affaires & achats (Sourcing)", "en": "Business travel & sourcing" },
+    "description": {
+      "fr": "Organisation de voyages pour acheter des marchandises, développer son activité et trouver de nouveaux fournisseurs.",
+      "en": "Organizing trips to purchase goods, grow your business and find new suppliers."
+    },
+    "example": false
+  },
+  {
+    "id": "personal-support",
+    "slug": "accompagnement-personnalise",
+    "name": { "fr": "Accompagnement personnalisé", "en": "Personalized assistance" },
+    "description": {
+      "fr": "Conseil et suivi sur mesure de la préparation jusqu'au départ et au retour.",
+      "en": "Tailored advice and follow-up from preparation through departure and return."
+    },
+    "example": false
+  },
+  {
+    "id": "tourism-leisure",
+    "slug": "tourisme-loisirs",
+    "name": { "fr": "Tourisme & loisirs", "en": "Tourism & leisure" },
+    "description": {
+      "fr": "Séjours touristiques, visites et découvertes.",
+      "en": "Tourist stays, visits and discoveries."
+    },
+    "example": false
+  },
+  {
+    "id": "travel-insurance",
+    "slug": "assurance-voyage",
+    "name": { "fr": "Assurance voyage", "en": "Travel insurance" },
+    "description": {
+      "fr": "Protection et assistance pour voyager en toute sécurité.",
+      "en": "Protection and assistance for safer travel."
+    },
+    "example": false
+  },
+  {
+    "id": "omrah",
+    "slug": "omrah",
+    "name": { "fr": "Omrah", "en": "Umrah" },
+    "description": {
+      "fr": "Organisation et accompagnement dédié pour les voyages Omrah.",
+      "en": "Dedicated organization and assistance for Umrah trips."
+    },
+    "example": false
+  }
+]

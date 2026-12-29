@@ -1,0 +1,182 @@
+{
+  "name": {
+    "fr": "KKA TRAVEL",
+    "en": "KKA TRAVEL"
+  },
+  "slogans": {
+    "primary": {
+      "fr": "Votre partenaire pour voyager, acheter et développer votre business !",
+      "en": "Your partner for travel, purchasing and growing your business!"
+    },
+    "secondary": [
+      {
+        "fr": "Voyagez, Achetez, Développez !",
+        "en": "Travel, Purchase, Grow!"
+      },
+      {
+        "fr": "Votre partenaire pour des voyages assurés",
+        "en": "Your partner for secure travel"
+      }
+    ]
+  },
+  "presentation": {
+    "fr": "KKA TRAVEL vous accompagne dans l’organisation de votre voyage d'affaires, vos achats de marchandises, vos séjours touristiques et vos démarches administratives depuis Conakry, de la préparation jusqu’au départ.",
+    "en": "KKA TRAVEL supports you in organizing your business trips, purchasing goods, arranging tourist stays and handling administrative procedures from Conakry, from preparation through departure."
+  },
+  "aboutPresentation": {
+    "fr": "Ancrée à Gbessia Cité de l’Air, près de l’Aéroport de Conakry, KKA TRAVEL concrétise sa mission — « Votre partenaire pour voyager, acheter et développer votre business ! » — en accompagnant vos voyages et achats sur les axes Chine, Dubaï et Égypte, vos démarches administratives et votre Omrah.",
+    "en": "Based in Gbessia Cité de l'Air near Conakry Airport, KKA TRAVEL lives its mission — “Your partner for travel, purchasing and growing your business!” — by accompanying your travel and purchasing plans along the China, Dubai and Egypt routes, through administrative formalities, and for Omrah."
+  },
+  "businessAxes": [
+    {
+      "id": "china",
+      "name": {
+        "fr": "Chine",
+        "en": "China"
+      }
+    },
+    {
+      "id": "dubai",
+      "name": {
+        "fr": "Dubaï",
+        "en": "Dubai"
+      }
+    },
+    {
+      "id": "egypt",
+      "name": {
+        "fr": "Égypte",
+        "en": "Egypt"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "ticketing",
+      "name": {
+        "fr": "Billetterie",
+        "en": "Ticketing"
+      }
+    },
+    {
+      "id": "visa-assistance",
+      "name": {
+        "fr": "Assistance visa",
+        "en": "Visa assistance"
+      }
+    },
+    {
+      "id": "hotel-booking",
+      "name": {
+        "fr": "Réservation d'hôtel",
+        "en": "Hotel booking"
+      }
+    },
+    {
+      "id": "business-travel-purchasing",
+      "name": {
+        "fr": "Voyages d'affaires & achats",
+        "en": "Business travel & purchasing"
+      }
+    },
+    {
+      "id": "personalized-assistance",
+      "name": {
+        "fr": "Accompagnement personnalisé",
+        "en": "Personalized assistance"
+      }
+    },
+    {
+      "id": "tourism-leisure",
+      "name": {
+        "fr": "Tourisme & loisirs",
+        "en": "Tourism & leisure"
+      }
+    },
+    {
+      "id": "travel-insurance",
+      "name": {
+        "fr": "Assurance voyage",
+        "en": "Travel insurance"
+      }
+    },
+    {
+      "id": "umrah",
+      "name": {
+        "fr": "Omrah",
+        "en": "Umrah"
+      }
+    }
+  ],
+  "logoPath": "[À FOURNIR]",
+  "foundedYear": {
+    "fr": "[À FOURNIR]",
+    "en": "[À FOURNIR]"
+  },
+  "teamLanguages": {
+    "fr": "Français, anglais [À CONFIRMER]",
+    "en": "French, English [À CONFIRMER]"
+  },
+  "teamLanguagesExample": true,
+  "contacts": {
+    "primaryPhones": [
+      "+224 610 55 25 87",
+      "+224 627 99 15 30"
+    ],
+    "secondaryPhone": {
+      "fr": "Ancien numéro : 666 75 98 77 [À CONFIRMER]",
+      "en": "Previous number: 666 75 98 77 [À CONFIRMER]"
+    },
+    "primaryEmail": "Kadyplus33@gmail.com",
+    "secondaryEmail": {
+      "fr": "Ancienne adresse : kkatravel@gmail.com [À CONFIRMER]",
+      "en": "Previous email: kkatravel@gmail.com [À CONFIRMER]"
+    },
+    "address": {
+      "fr": "Gbessia Cité de l’Air, près de l’Aéroport – Conakry, Guinée",
+      "en": "Gbessia Cité de l’Air, near the airport – Conakry, Guinea"
+    },
+    "officeHours": {
+      "fr": "Lundi au samedi, 9h à 18h",
+      "en": "Monday to Saturday, 9 a.m. to 6 p.m."
+    },
+    "officeHoursExample": true,
+    "assistance": {
+      "fr": "Les affiches mentionnent une assistance 24h/24 - 7j/7 pour le suivi voyage.",
+      "en": "Promotional materials mention 24/7 assistance for travel follow-up."
+    }
+  },
+  "socialLinks": [
+    {
+      "label": {
+        "fr": "Facebook",
+        "en": "Facebook"
+      },
+      "url": "[À FOURNIR]"
+    },
+    {
+      "label": {
+        "fr": "Autres réseaux sociaux",
+        "en": "Other social networks"
+      },
+      "url": "[À FOURNIR]"
+    }
+  ],
+  "domain": "[À FOURNIR]",
+  "pricing": {
+    "currency": "EUR",
+    "currencyDecision": {
+      "fr": "[À DÉCIDER : GNF, EUR ou USD]",
+      "en": "[À DÉCIDER : GNF, EUR ou USD]"
+    },
+    "businessPrice": {
+      "fr": "Sur devis",
+      "en": "On request"
+    },
+    "packagePrice": {
+      "fr": "À partir de",
+      "en": "Starting from"
+    },
+    "example": true
+  }
+}

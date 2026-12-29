@@ -17,6 +17,7 @@ import { TagInput } from "@/components/admin/TagInput";
 import { MarkdownEditor } from "@/components/admin/MarkdownEditor";
 import { MultiSelect } from "@/components/admin/MultiSelect";
 import { Repeater } from "@/components/admin/Repeater";
+import type { ItineraryDay } from "@/lib/types";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { adminFetch } from "@/lib/admin-fetch";
 import { toast } from "sonner";
@@ -227,7 +228,7 @@ export function PackageForm({ id }: PackageFormProps) {
         <Card className="glass border-white/10">
           <CardHeader><CardTitle className="text-base">Itinerary</CardTitle></CardHeader>
           <CardContent>
-            <Repeater
+            <Repeater<ItineraryDay & { id?: string }>
               items={form.itinerary}
               onChange={(v) => update("itinerary", v)}
               newItem={() => ({ day: form.itinerary.length + 1, title: "", description: "", meals: "", stay: "" })}

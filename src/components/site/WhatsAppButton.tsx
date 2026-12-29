@@ -1,25 +1,28 @@
 "use client"
 
+// Bouton de contact WhatsApp alimenté par les coordonnées du site.
 import { MessageCircle } from "lucide-react"
 
 interface WhatsAppButtonProps {
-  href?: string
+  phone: string
+  label: string
 }
 
-export function WhatsAppButton({ href = "https://wa.me/919419000123" }: WhatsAppButtonProps) {
+export function WhatsAppButton({ phone, label }: WhatsAppButtonProps) {
+  const cleanPhone = phone.replace(/\D/g, "")
   return (
     <a
-      href={href}
+      href={`https://wa.me/${cleanPhone}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-      className="group fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] p-4 shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all hover:scale-110 hover:shadow-[0_12px_32px_rgba(37,211,102,0.65)]"
+      aria-label={label}
+      className="group fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-primary p-4 text-primary-foreground shadow-lg transition-all hover:scale-105 hover:bg-primary/90"
     >
-      <MessageCircle className="size-6 text-white" />
-      <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-black/80 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 sm:block">
-        Chat with us
+      <MessageCircle className="size-6 text-primary-foreground" />
+      <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg border border-border bg-popover px-3 py-1.5 text-xs font-medium text-popover-foreground opacity-0 shadow-md backdrop-blur-sm transition-opacity group-hover:opacity-100 sm:block">
+        {label}
       </span>
-      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366] opacity-30" />
+      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-primary opacity-20" />
     </a>
   )
 }

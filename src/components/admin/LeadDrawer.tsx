@@ -35,7 +35,7 @@ export interface LeadT {
   status: string;
   source: string;
   priority: string;
-  notes: any[];
+  notes?: any[];
   createdAt: string;
   updatedAt?: string;
 }
@@ -208,7 +208,7 @@ export function LeadDrawer({
               {(form.notes || []).length === 0 ? (
                 <p className="text-xs text-muted-foreground text-center py-2">No notes yet.</p>
               ) : (
-                form.notes.map((n: any, i: number) => (
+                (form.notes || []).map((n: any, i: number) => (
                   <div key={i} className="rounded-md bg-background/60 p-2 border border-white/5">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[10px] font-medium text-primary">{n.author || "admin"}</span>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "chine",
+    "imageUrl": "/assets/images/villes/chine.jpg",
+    "flag": "🇨🇳",
+    "themeColor": "#e53e3e",
+    "href": "/destinations/chine",
+    "location": {
+      "fr": "Chine",
+      "en": "China"
+    },
+    "stats": {
+      "fr": "Voyages d'affaires, sourcing & achats",
+      "en": "Business travel, sourcing & buying"
+    }
+  },
+  {
+    "id": "dubai",
+    "imageUrl": "/assets/images/villes/dubai.jpg",
+    "flag": "🇦🇪",
+    "themeColor": "#d69e2e",
+    "href": "/destinations/dubai",
+    "location": {
+      "fr": "Dubaï",
+      "en": "Dubai"
+    },
+    "stats": {
+      "fr": "Commerce, négoce & séjours d'affaires",
+      "en": "Trade, commerce & business stays"
+    }
+  },
+  {
+    "id": "egypte",
+    "imageUrl": "/assets/images/villes/egypte.jpg",
+    "flag": "🇪🇬",
+    "themeColor": "#319795",
+    "href": "/destinations/egypte",
+    "location": {
+      "fr": "Égypte",
+      "en": "Egypt"
+    },
+    "stats": {
+      "fr": "Missions commerciales, santé & tourisme",
+      "en": "Business missions, healthcare & tourism"
+    }
+  },
+  {
+    "id": "omra",
+    "imageUrl": "/assets/images/villes/oumra.jpg",
+    "flag": "🇸🇦",
+    "themeColor": "#2b6cb0",
+    "href": "/destinations/omra",
+    "location": {
+      "fr": "Omra",
+      "en": "Umrah"
+    },
+    "stats": {
+      "fr": "Séjours spirituels organisés de bout en bout",
+      "en": "End-to-end organized spiritual journeys"
+    }
+  },
+  {
+    "id": "maroc",
+    "imageUrl": "/assets/images/villes/maroc.jpg",
+    "flag": "🇲🇦",
+    "themeColor": "#c53030",
+    "href": "/destinations/maroc",
+    "location": {
+      "fr": "Maroc",
+      "en": "Morocco"
+    },
+    "stats": {
+      "fr": "Affaires, études, soins & découvertes",
+      "en": "Business, studies, healthcare & discovery"
+    }
+  },
+  {
+    "id": "turquie",
+    "imageUrl": "/assets/images/villes/turquie.jpg",
+    "flag": "🇹🇷",
+    "themeColor": "#c53030",
+    "href": "/destinations/turquie",
+    "location": {
+      "fr": "Turquie",
+      "en": "Turkey"
+    },
+    "stats": {
+      "fr": "Approvisionnement textile, équipements & séjours",
+      "en": "Textile sourcing, equipment & stays"
+    }
+  }
+]

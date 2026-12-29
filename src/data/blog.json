@@ -1,0 +1,23 @@
+[
+  {
+    "id": "blog-placeholder-1",
+    "slug": "article-a-fournir-1",
+    "title": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "excerpt": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "blog-placeholder-2",
+    "slug": "article-a-fournir-2",
+    "title": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "excerpt": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  },
+  {
+    "id": "blog-placeholder-3",
+    "slug": "article-a-fournir-3",
+    "title": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "excerpt": { "fr": "[À FOURNIR]", "en": "[À FOURNIR]" },
+    "example": true
+  }
+]
