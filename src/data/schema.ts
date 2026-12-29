@@ -7,6 +7,8 @@ export const LocalizedSchema = z.object({
 
 export const LocaleSchema = z.enum(["fr", "en"])
 
+const EmailFieldSchema = z.union([z.string(), LocalizedSchema])
+
 const SocialLinkSchema = z.object({
   label: LocalizedSchema,
   url: z.string(),
@@ -21,7 +23,6 @@ const SiteServiceItemSchema = z.object({
   id: z.string(),
   name: LocalizedSchema,
 }).strict()
-
 
 export const SiteSchema = z.object({
   name: LocalizedSchema,
@@ -40,8 +41,8 @@ export const SiteSchema = z.object({
   contacts: z.object({
     primaryPhones: z.array(z.string()),
     secondaryPhone: LocalizedSchema,
-    primaryEmail: z.string(),
-    secondaryEmail: LocalizedSchema,
+    primaryEmail: EmailFieldSchema,
+    secondaryEmail: EmailFieldSchema,
     address: LocalizedSchema,
     officeHours: LocalizedSchema,
     officeHoursExample: z.boolean(),
@@ -261,13 +262,84 @@ export const MessagesSchema = z.object({
     placeholder: z.string(),
   }).strict(),
   contact: z.object({
-    eyebrow: z.string(),
-    heading: z.string(),
-    phone: z.string(),
-    email: z.string(),
-    address: z.string(),
-    facebook: z.string(),
-    notPublished: z.string(),
+    eyebrow: z.string().optional(),
+    heading: z.string().optional(),
+    phone: z.string().optional(),
+    email: z.string().optional(),
+    address: z.string().optional(),
+    facebook: z.string().optional(),
+    notPublished: z.string().optional(),
+    badge: z.string(),
+    title: z.string(),
+    description: z.string(),
+    info: z.object({
+      title: z.string(),
+      subtitle: z.string(),
+    }).strict(),
+    form: z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      optional: z.string(),
+      acknowledgement: z.string(),
+      fullName: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      phone: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      email: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      service: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      destination: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      travelDate: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      message: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+      }).strict(),
+      submit: z.string(),
+      whatsapp: z.string(),
+    }).strict(),
+    services: z.object({
+      ticketing: z.string(),
+      visa: z.string(),
+      hotel: z.string(),
+      business: z.string(),
+      tourism: z.string(),
+      omra: z.string(),
+      insurance: z.string(),
+      other: z.string(),
+    }).strict(),
+    destinations: z.object({
+      china: z.string(),
+      dubai: z.string(),
+      egypt: z.string(),
+      omra: z.string(),
+      morocco: z.string(),
+      turkey: z.string(),
+      other: z.string(),
+    }).strict(),
+    whatsapp: z.object({
+      greeting: z.string(),
+      name: z.string(),
+      phone: z.string(),
+      service: z.string(),
+      destination: z.string(),
+      travelDate: z.string(),
+      message: z.string(),
+    }).strict(),
   }).strict(),
   footer: z.object({
     navigation: z.string(),

@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl"
 import { notFound } from "next/navigation"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 import { Footer } from "@/components/site/Footer"
+import { MotionProvider } from "@/components/motion/MotionProvider"
 import { WhatsAppButton } from "@/components/site/WhatsAppButton"
 import { SiteSchema, type Locale } from "@/data/schema"
 import siteData from "@/data/site.json"
@@ -21,9 +22,7 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>
 }>) {
   const { locale } = await params
-  if (!hasLocale(routing.locales, locale)) {
-    notFound()
-  }
+  if (!hasLocale(routing.locales, locale)) notFound()
 
   setRequestLocale(locale)
   const activeLocale: Locale = locale === "en" ? "en" : "fr"
@@ -33,46 +32,40 @@ export default async function LocaleLayout({
     getTranslations({ locale, namespace: "footer" }),
     getTranslations({ locale, namespace: "nav" }),
   ])
+  const email =
+    typeof site.contacts.primaryEmail === "string"
+      ? site.contacts.primaryEmail
+      : site.contacts.primaryEmail[activeLocale]
   const footerData = {
     name: site.name[activeLocale],
     slogan: site.slogans.primary[activeLocale],
     address: site.contacts.address[activeLocale],
     phones: site.contacts.primaryPhones,
-    email: site.contacts.primaryEmail,
-    businessAxes: site.businessAxes.map((axis) => ({
-      id: axis.id,
-      name: axis.name[activeLocale],
-    })),
-    services: site.services.map((service) => ({
-      id: service.id,
-      name: service.name[activeLocale],
-    })),
+    email,
+    businessAxes: site.businessAxes.map((axis) => ({ id: axis.id, name: axis.name[activeLocale] })),
+    services: site.services.map((service) => ({ id: service.id, name: service.name[activeLocale] })),
   }
   const footerLabels = {
     navigation: footerT("navigation"),
     home: navT("home"),
     about: navT("about"),
     services: navT("services"),
+    booking: navT("booking"),
     contact: navT("contact"),
     businessAxes: footerT("businessAxes"),
     serviceList: footerT("services"),
-    copyright: footerT("copyright", {
-      year: new Date().getFullYear(),
-      brand: site.name[activeLocale],
-    }),
+    copyright: footerT("copyright", { year: new Date().getFullYear(), brand: site.name[activeLocale] }),
   }
-
   const whatsappPhone = site.contacts.primaryPhones[0]
-  if (!whatsappPhone) {
-    throw new Error("Missing primary phone number in site data")
-  }
-  const whatsappLabel = navT("whatsapp")
+  if (!whatsappPhone) throw new Error("Missing primary phone number in site data")
 
   return (
     <NextIntlClientProvider messages={messages}>
-      {children}
-      <Footer data={footerData} labels={footerLabels} />
-      <WhatsAppButton phone={whatsappPhone} label={whatsappLabel} />
+      <MotionProvider>
+        {children}
+        <Footer data={footerData} labels={footerLabels} />
+        <WhatsAppButton phone={whatsappPhone} label={navT("whatsapp")} />
+      </MotionProvider>
     </NextIntlClientProvider>
   )
 }

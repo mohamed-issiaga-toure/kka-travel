@@ -67,8 +67,8 @@
     "pillar4Desc": "Rigorous assistance in preparing your travel documentation.",
     "pillar5Title": "Personalized guidance",
     "pillar5Desc": "Tailored follow-up from preparation all the way back to Conakry.",
-    "pillar6Title": "Tourism, insurance & Omrah",
-    "pillar6Desc": "Leisure stays, secure travel insurance and Omrah pilgrimage.",
+    "pillar6Title": "Tourism, insurance & Umrah",
+    "pillar6Desc": "Leisure stays, secure travel insurance and Umrah pilgrimage.",
     "destinationImageAlt": "Illustration of international travel.",
     "presentationHeading": "Your trusted travel and business agency in Conakry",
     "presentationSubheading": "Travel and business agency",
@@ -139,13 +139,77 @@
     "placeholder": "The article content is still to be provided."
   },
   "contact": {
-    "eyebrow": "Get in touch",
-    "heading": "Contact KKA TRAVEL",
-    "phone": "Phone and WhatsApp",
-    "email": "Email",
-    "address": "Address",
-    "facebook": "Facebook",
-    "notPublished": "Link to be provided."
+    "badge": "Contact & Quotes",
+    "title": "Contact KKA TRAVEL",
+    "description": "Connect with our Conakry team for your business trips, international sourcing, visa assistance, or tailored stays.",
+    "info": {
+      "title": "Agency contact details",
+      "subtitle": "Visit our office in Gbessia Cité de l'Air or reach us directly by phone, email, or WhatsApp."
+    },
+    "form": {
+      "title": "Request a quote or information",
+      "subtitle": "Fill out this form and our team will get back to you promptly.",
+      "optional": "optional",
+      "acknowledgement": "Your request is ready. You can also send it directly on WhatsApp for an immediate response.",
+      "fullName": {
+        "label": "Full name",
+        "placeholder": "E.g. Mamadou Diallo"
+      },
+      "phone": {
+        "label": "Phone / WhatsApp",
+        "placeholder": "E.g. +224 610 00 00 00"
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "E.g. name@example.com"
+      },
+      "service": {
+        "label": "Service type",
+        "placeholder": "Select a service"
+      },
+      "destination": {
+        "label": "Desired destination",
+        "placeholder": "Select a destination"
+      },
+      "travelDate": {
+        "label": "Desired period or date",
+        "placeholder": "E.g. May 2026 or flexible dates"
+      },
+      "message": {
+        "label": "Need details / Message",
+        "placeholder": "Describe your project, number of travelers, sourcing needs, or questions..."
+      },
+      "submit": "Send my request",
+      "whatsapp": "Send via WhatsApp"
+    },
+    "services": {
+      "ticketing": "Ticketing",
+      "visa": "Visa assistance",
+      "hotel": "Hotel booking",
+      "business": "Business travel & purchasing",
+      "tourism": "Tourism & leisure",
+      "omra": "Umrah",
+      "insurance": "Travel insurance",
+      "other": "Other request"
+    },
+    "destinations": {
+      "china": "China",
+      "dubai": "Dubai",
+      "egypt": "Egypt",
+      "omra": "Umrah (Saudi Arabia)",
+      "morocco": "Morocco",
+      "turkey": "Turkey",
+      "other": "Other destination"
+    },
+    "whatsapp": {
+      "greeting": "Hello KKA TRAVEL, I would like to request information.",
+      "name": "Name",
+      "phone": "Phone",
+      "service": "Service",
+      "destination": "Destination",
+      "travelDate": "Period",
+      "message": "Message"
+    }
   },
   "footer": {
     "navigation": "Navigation",

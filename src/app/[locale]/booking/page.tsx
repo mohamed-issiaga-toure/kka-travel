@@ -21,6 +21,10 @@ export default function BookingPage() {
   const common = useTranslations("common")
   const site = getSiteData()
   const packages = getPackageData()
+  const primaryEmail =
+    typeof site.contacts.primaryEmail === "string"
+      ? site.contacts.primaryEmail
+      : site.contacts.primaryEmail[locale]
 
   return (
     <KkaLayout>
@@ -41,8 +45,8 @@ export default function BookingPage() {
           </div>
           <div className="rounded-xl border border-border p-5">
             <h2 className="font-semibold">{t("email")}</h2>
-            <a className="mt-2 inline-block text-primary" href={`mailto:${site.contacts.primaryEmail}`}>
-              {site.contacts.primaryEmail}
+            <a className="mt-2 inline-block text-primary" href={`mailto:${primaryEmail}`}>
+              {primaryEmail}
             </a>
           </div>
         </div>

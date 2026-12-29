@@ -58,11 +58,14 @@ const DestinationCard = React.forwardRef<HTMLDivElement, DestinationCardProps>(
             style={{ backgroundImage: `url(${imageUrl})` }}
           />
 
+          {/* Overlay dégradé sombre en bas pour garantir la lisibilité */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+
           {/* Dégradé thématique */}
           <div
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0"
             style={{
-              background: `linear-gradient(to top, hsl(var(--theme-color) / 0.92), hsl(var(--theme-color) / 0.62) 35%, transparent 68%)`,
+              background: `linear-gradient(to top, hsl(var(--theme-color) / 0.85), hsl(var(--theme-color) / 0.45) 35%, transparent 68%)`,
             }}
           />
 

@@ -48,6 +48,27 @@
         "fr": "Égypte",
         "en": "Egypt"
       }
+    },
+    {
+      "id": "omra",
+      "name": {
+        "fr": "Omra",
+        "en": "Umrah"
+      }
+    },
+    {
+      "id": "maroc",
+      "name": {
+        "fr": "Maroc",
+        "en": "Morocco"
+      }
+    },
+    {
+      "id": "turquie",
+      "name": {
+        "fr": "Turquie",
+        "en": "Turkey"
+      }
     }
   ],
   "services": [
@@ -103,7 +124,7 @@
     {
       "id": "umrah",
       "name": {
-        "fr": "Omrah",
+        "fr": "Omra",
         "en": "Umrah"
       }
     }

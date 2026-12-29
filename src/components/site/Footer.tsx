@@ -1,6 +1,7 @@
 // Pied de page KKA TRAVEL avec coordonnées et navigation localisées.
 import { Mail, MapPin, Phone } from "lucide-react"
 import { Link } from "@/i18n/navigation"
+import { MotionSection } from "@/components/motion/MotionSection"
 
 interface LocalizedItem {
   id: string
@@ -22,6 +23,7 @@ interface FooterLabels {
   home: string
   about: string
   services: string
+  booking: string
   contact: string
   businessAxes: string
   serviceList: string
@@ -35,7 +37,10 @@ interface FooterProps {
 
 export function Footer({ data, labels }: FooterProps) {
   return (
-    <footer className="relative isolate mt-auto w-full overflow-hidden border-t border-border bg-background text-foreground">
+    <MotionSection
+      as="footer"
+      className="relative isolate mt-auto overflow-hidden border-t border-border bg-background text-foreground"
+    >
       <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to--t from-primary/10 via-background to-background" />
       <div className="container relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -74,6 +79,7 @@ export function Footer({ data, labels }: FooterProps) {
             <FooterLink href="/">{labels.home}</FooterLink>
             <FooterLink href="/about">{labels.about}</FooterLink>
             <FooterLink href="/services">{labels.services}</FooterLink>
+            <FooterLink href="/booking">{labels.booking}</FooterLink>
             <FooterLink href="/contact">{labels.contact}</FooterLink>
           </FooterColumn>
 
@@ -94,8 +100,8 @@ export function Footer({ data, labels }: FooterProps) {
           </FooterColumn>
         </div>
 
-        <div className="my-8 flex h-24 w-full items-center justify-center overflow-hidden sm:h-32 md:h-40">
-          <span className="gradient-text-kka text-center font-display text-4xl font-extrabold tracking-[0.16em] sm:text-6xl md:text-7xl">
+        <div className="my-6 flex h-16 w-full items-center justify-center overflow-hidden sm:h-20 md:h-24">
+          <span className="gradient-text-kka text-center font-display text-2xl font-extrabold tracking-[0.18em] opacity-40 transition-opacity hover:opacity-70 sm:text-4xl md:text-5xl">
             {data.name}
           </span>
         </div>
@@ -104,7 +110,7 @@ export function Footer({ data, labels }: FooterProps) {
           <p>{labels.copyright}</p>
         </div>
       </div>
-    </footer>
+    </MotionSection>
   )
 }
 
@@ -129,7 +135,7 @@ function FooterLink({
   href,
   children,
 }: {
-  href: "/" | "/about" | "/services" | "/contact"
+  href: "/" | "/about" | "/services" | "/booking" | "/contact"
   children: React.ReactNode
 }) {
   return (

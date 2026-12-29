@@ -2,6 +2,8 @@
 
 // Section processus d'accompagnement client construite sur le composant Timeline.
 import { useState } from "react"
+import { MotionSection } from "@/components/motion/MotionSection"
+import { Reveal } from "@/components/motion/Reveal"
 import {
   Timeline,
   TimelineContent,
@@ -36,9 +38,9 @@ export function ProcessSection({
   const [activeStep, setActiveStep] = useState<number>(steps[0]?.step ?? 1)
 
   return (
-    <section className="w-full overflow-x-hidden border-t border-border/60 bg-muted/20 px-4 py-14 sm:px-6 lg:py-20">
+    <MotionSection className="border-t border-border/60 bg-muted/20 px-4 py-14 sm:px-6 lg:py-20">
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-12 max-w-2xl">
+        <Reveal className="mb-12 max-w-2xl">
           <span className="mb-2 block text-xs font-bold tracking-widest text-primary uppercase">
             {eyebrow}
           </span>
@@ -48,10 +50,10 @@ export function ProcessSection({
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
             {subtitle}
           </p>
-        </div>
+        </Reveal>
 
         {/* Version verticale sur mobile/tablette, horizontale sur grand écran */}
-        <div className="hidden lg:block">
+        <Reveal delay={0.1} className="hidden lg:block">
           <Timeline
             orientation="horizontal"
             value={activeStep}
@@ -76,9 +78,9 @@ export function ProcessSection({
               </TimelineItem>
             ))}
           </Timeline>
-        </div>
+        </Reveal>
 
-        <div className="lg:hidden">
+        <Reveal delay={0.1} className="lg:hidden">
           <Timeline
             orientation="vertical"
             value={activeStep}
@@ -103,8 +105,8 @@ export function ProcessSection({
               </TimelineItem>
             ))}
           </Timeline>
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </MotionSection>
   )
 }

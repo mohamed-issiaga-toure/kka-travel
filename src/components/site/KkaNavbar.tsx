@@ -12,10 +12,10 @@ import { ThemeToggle } from "@/components/site/ThemeToggle"
 const locales: Locale[] = ["fr", "en"]
 const links = [
   { key: "home", href: "/" },
-  { key: "about", href: "/about" },
-  { key: "services", href: "/services" },
-  { key: "booking", href: "/booking" },
-  { key: "blog", href: "/blog" },
+  // { key: "about", href: "/about" },
+  // { key: "services", href: "/services" },
+  // { key: "booking", href: "/booking" },
+  // { key: "blog", href: "/blog" },
   { key: "contact", href: "/contact" },
 ] as const
 

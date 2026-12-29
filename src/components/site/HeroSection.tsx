@@ -1,9 +1,13 @@
+"use client"
+
 // Présentation éditoriale en deux colonnes avec image et badges de destination.
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
+import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { AnimatedBadge } from "@/components/ui/AnimatedBadge"
+import { MOTION_TRANSITION_EASE, MOTION_DURATIONS } from "@/lib/motion"
 
 export interface HeroHighlightItem {
   id: string
@@ -56,26 +60,44 @@ export function HeroSection({
   imageSrc = "/assets/images/hero/hero.png",
 }: HeroSectionProps) {
   return (
-    <section className="w-full overflow-x-hidden px-4 pt-8 pb-12 sm:px-6 lg:pt-12 lg:pb-16">
+    <section className="w-full overflow-x-clip px-4 pt-8 pb-12 sm:px-6 lg:pt-12 lg:pb-16">
       <div className="container mx-auto max-w-6xl">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Colonne gauche : badge, titre, description et boutons */}
           <div className="flex flex-col items-start text-left lg:col-span-6">
-            <div className="mb-4 max-w-full">
+            <motion.div
+              className="mb-4 max-w-full"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: MOTION_DURATIONS.normal, ease: MOTION_TRANSITION_EASE, delay: 0 }}
+            >
               <AnimatedBadge text={badge} color="#d97706" />
-            </div>
+            </motion.div>
 
-            <h1
+            <motion.h1
               className="mb-4 text-balance font-display text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl xl:text-[2.75rem]"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: MOTION_DURATIONS.normal, ease: MOTION_TRANSITION_EASE, delay: 0.08 }}
             >
               {title}
-            </h1>
+            </motion.h1>
 
-            <p className="mb-7 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <motion.p
+              className="mb-7 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: MOTION_DURATIONS.normal, ease: MOTION_TRANSITION_EASE, delay: 0.16 }}
+            >
               {description}
-            </p>
+            </motion.p>
 
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-3.5">
+            <motion.div
+              className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-3.5"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: MOTION_DURATIONS.normal, ease: MOTION_TRANSITION_EASE, delay: 0.24 }}
+            >
               <Button asChild size="lg" className="w-full gap-2 sm:w-auto">
                 <Link href={primaryCtaHref}>
                   <span>{primaryCtaLabel}</span>
@@ -85,13 +107,18 @@ export function HeroSection({
               <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                 <Link href={secondaryCtaHref}>{secondaryCtaLabel}</Link>
               </Button>
-            </div>
+            </motion.div>
           </div>
 
           {/* Colonne droite : image brute + 3 badges flottants (Chine, Dubaï, USA) + blocs en dessous */}
-          <div className="flex w-full flex-col items-center lg:col-span-6">
+          <motion.div
+            className="flex w-full flex-col items-center lg:col-span-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: MOTION_DURATIONS.slow, ease: MOTION_TRANSITION_EASE, delay: 0.15 }}
+          >
             <div className="relative flex w-full flex-col items-center sm:block sm:h-[360px] lg:h-[400px]">
-              <div className="relative h-[260px] w-full sm:h-full">
+              <div className="relative h-[240px] w-full sm:h-full">
                 <Image
                   src={imageSrc}
                   alt={title}
@@ -104,23 +131,35 @@ export function HeroSection({
 
               {/* 3 badges autour de l'image */}
               <div className="mt-3 flex flex-wrap justify-center gap-2 sm:mt-0 sm:block">
-                {FLOATING_BADGES.map((item) => (
-                  <div
+                {FLOATING_BADGES.map((item, idx) => (
+                  <motion.div
                     key={item.id}
                     className={`sm:absolute sm:z-10 ${item.positionClass}`}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                      duration: MOTION_DURATIONS.normal,
+                      ease: MOTION_TRANSITION_EASE,
+                      delay: 0.25 + idx * 0.08,
+                    }}
                   >
                     <AnimatedBadge
                       text={item.text}
                       color={item.color}
-                      className="shadow-sm backdrop-blur-sm"
+                      className="border-white/15 bg-white/5 shadow-sm backdrop-blur-sm"
                     />
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
 
             {highlights.length > 0 && (
-              <div className="mt-5 flex w-full flex-wrap items-center justify-center gap-5 border-t border-border/60 pt-4 text-center sm:gap-7">
+              <motion.div
+                className="mt-5 flex w-full flex-wrap items-center justify-center gap-5 border-t border-border/60 pt-4 text-center sm:gap-7"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: MOTION_DURATIONS.normal, ease: MOTION_TRANSITION_EASE, delay: 0.35 }}
+              >
                 {highlights.map((item, index) => (
                   <div key={item.id} className="flex items-center gap-5 sm:gap-7">
                     {index > 0 && (
@@ -136,9 +175,9 @@ export function HeroSection({
                     </div>
                   </div>
                 ))}
-              </div>
+              </motion.div>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

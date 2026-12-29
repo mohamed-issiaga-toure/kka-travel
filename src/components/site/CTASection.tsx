@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
+import { MotionSection } from "@/components/motion/MotionSection"
+import { Reveal } from "@/components/motion/Reveal"
 
 export interface CTAAction {
   text: string
@@ -31,7 +33,7 @@ export function CTASection({
   className,
 }: CTAProps) {
   return (
-    <section className={cn("w-full overflow-x-hidden px-4 py-12 sm:px-6 sm:py-16 lg:py-20", className)}>
+    <MotionSection className={cn("px-4 py-12 sm:px-6 sm:py-16 lg:py-20", className)}>
       <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-5 overflow-hidden rounded-3xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:gap-6 sm:px-10 sm:py-16 lg:py-20">
         {/* Lueur douce aux couleurs du thème */}
         {withGlow && (
@@ -43,32 +45,36 @@ export function CTASection({
 
         {/* Badge */}
         {badge && (
-          <div className="relative z-10">
+          <Reveal delay={0} className="relative z-10 w-auto">
             <Badge
               variant="outline"
               className="rounded-full border-primary/30 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary"
             >
               {badge.text}
             </Badge>
-          </div>
+          </Reveal>
         )}
 
         {/* Titre */}
-        <h2
-          className="relative z-10 max-w-2xl text-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
-        >
-          {title}
-        </h2>
+        <Reveal delay={0.08} className="relative z-10 w-auto">
+          <h2
+            className="max-w-2xl text-balance font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+          >
+            {title}
+          </h2>
+        </Reveal>
 
         {/* Description */}
         {description && (
-          <p className="relative z-10 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {description}
-          </p>
+          <Reveal delay={0.14} className="relative z-10 w-auto">
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {description}
+            </p>
+          </Reveal>
         )}
 
         {/* Bouton d'action */}
-        <div className="relative z-10 mt-2">
+        <Reveal delay={0.2} className="relative z-10 mt-2 w-auto">
           <Button
             asChild
             size="lg"
@@ -80,8 +86,8 @@ export function CTASection({
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </Button>
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </MotionSection>
   )
 }
