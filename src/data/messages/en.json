@@ -123,6 +123,55 @@
     "eyebrow": "What we offer",
     "heading": "Travel and assistance services"
   },
+  "servicesPage": {
+    "hero": {
+      "trustBadge": "Gbessia Cité de l’Air · Conakry · China, Dubai, Egypt, Morocco, Turkey & Umrah",
+      "headlineLine1": "Your travel & business",
+      "headlineLine2": "organized with confidence",
+      "subtitle": "Ticketing, visa assistance, hotels, business trips, and Umrah: KKA TRAVEL supports you from Conakry until your safe return.",
+      "primaryCta": "Request a quote",
+      "secondaryCta": "Explore our services"
+    },
+    "grid": {
+      "title": "Comprehensive services at every step",
+      "subtitle": "Each service is tailored to your business, sourcing, or personal travel goals from Guinea.",
+      "exploreLabel": "Learn more",
+      "loadingLabel": "Loading..."
+    },
+    "defaultServiceDescription": "Personalized support by the KKA TRAVEL team from Conakry.",
+    "process": {
+      "badge": "KKA TRAVEL Method",
+      "title": "How we prepare your departure",
+      "subtitle": "A clear 3-step process to secure your flights, visas, and on-site logistics.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Share your requirements",
+          "description": "Tell us your destination (China, Dubai, Egypt, Morocco, Turkey, Umrah), preferred dates, and travel goals.",
+          "iconKey": "brief"
+        },
+        {
+          "number": "02",
+          "title": "Quote & file preparation",
+          "description": "Our advisors in Gbessia Cité de l’Air prepare your itinerary, bookings, and visa formalities.",
+          "iconKey": "quote"
+        },
+        {
+          "number": "03",
+          "title": "Smooth departure & follow-up",
+          "description": "Handover of all travel documents and continuous assistance until your return to Conakry.",
+          "iconKey": "departure"
+        }
+      ]
+    },
+    "cta": {
+      "badge": "Let's discuss your trip",
+      "title": "Ready to plan your next journey?",
+      "subtitle": "Visit our office in Gbessia Cité de l’Air or reach out by phone or WhatsApp for a fast, tailored quote.",
+      "primaryLabel": "Request a quote",
+      "whatsappLabel": "Message on WhatsApp"
+    }
+  },
   "booking": {
     "eyebrow": "Let's discuss your request",
     "heading": "Bookings and quote requests",

@@ -123,6 +123,55 @@
     "eyebrow": "Ce que nous proposons",
     "heading": "Services de voyage et d'accompagnement"
   },
+  "servicesPage": {
+    "hero": {
+      "trustBadge": "Gbessia Cité de l’Air · Conakry · Axes Chine, Dubaï, Égypte, Maroc, Turquie & Omra",
+      "headlineLine1": "Vos voyages & affaires",
+      "headlineLine2": "organisés sans stress",
+      "subtitle": "Billetterie, assistance visa, hôtels, voyages d’affaires et pèlerinage Omra : KKA TRAVEL vous accompagne de Conakry jusqu’à votre retour.",
+      "primaryCta": "Demander un devis",
+      "secondaryCta": "Découvrir nos services"
+    },
+    "grid": {
+      "title": "Des services complets à chaque étape",
+      "subtitle": "Chaque prestation est adaptée à vos objectifs professionnels, commerciaux ou personnels depuis la Guinée.",
+      "exploreLabel": "En savoir plus",
+      "loadingLabel": "Chargement..."
+    },
+    "defaultServiceDescription": "Accompagnement personnalisé par l’équipe KKA TRAVEL depuis Conakry.",
+    "process": {
+      "badge": "Méthode KKA TRAVEL",
+      "title": "Comment nous préparons votre départ",
+      "subtitle": "Un processus clair en 3 étapes pour sécuriser vos billets, vos visas et votre logistique sur place.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Expression du besoin",
+          "description": "Vous nous précisez votre destination (Chine, Dubaï, Égypte, Maroc, Turquie, Omra), vos dates et vos objectifs.",
+          "iconKey": "brief"
+        },
+        {
+          "number": "02",
+          "title": "Devis & montage du dossier",
+          "description": "Nos conseillers à Gbessia Cité de l’Air préparent votre itinéraire, vos réservations et vos formalités de visa.",
+          "iconKey": "quote"
+        },
+        {
+          "number": "03",
+          "title": "Départ serein & suivi",
+          "description": "Remise de tous vos documents de voyage et assistance continue jusqu’à votre retour à Conakry.",
+          "iconKey": "departure"
+        }
+      ]
+    },
+    "cta": {
+      "badge": "Parlons de votre projet",
+      "title": "Prêt à planifier votre prochain voyage ?",
+      "subtitle": "Passez à notre agence de Gbessia Cité de l’Air ou contactez-nous directement par téléphone ou WhatsApp pour un devis rapide.",
+      "primaryLabel": "Demander un devis",
+      "whatsappLabel": "Écrire sur WhatsApp"
+    }
+  },
   "booking": {
     "eyebrow": "Préparons votre demande",
     "heading": "Réservations et demandes de devis",

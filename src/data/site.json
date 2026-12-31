@@ -77,6 +77,10 @@
       "name": {
         "fr": "Billetterie",
         "en": "Ticketing"
+      },
+      "description": {
+        "fr": "Émission de billets d’avion toutes compagnies au départ de Conakry vers la Chine, Dubaï, l’Égypte, le Maroc, la Turquie et l’international.",
+        "en": "Flight ticketing across all major airlines departing from Conakry to China, Dubai, Egypt, Morocco, Turkey, and worldwide."
       }
     },
     {
@@ -84,6 +88,10 @@
       "name": {
         "fr": "Assistance visa",
         "en": "Visa assistance"
+      },
+      "description": {
+        "fr": "Préparation rigoureuse de vos dossiers de visa, prise de rendez-vous et suivi administratif pour voyager sereinement.",
+        "en": "Thorough visa file preparation, appointment scheduling, and administrative follow-up for stress-free travel."
       }
     },
     {
@@ -91,6 +99,10 @@
       "name": {
         "fr": "Réservation d'hôtel",
         "en": "Hotel booking"
+      },
+      "description": {
+        "fr": "Sélection d’hébergements fiables et bien situés près des zones commerciales, aéroports et lieux de séjour.",
+        "en": "Selection of reliable, well-located accommodations near business districts, airports, and key city hubs."
       }
     },
     {
@@ -98,6 +110,10 @@
       "name": {
         "fr": "Voyages d'affaires & achats",
         "en": "Business travel & purchasing"
+      },
+      "description": {
+        "fr": "Organisation complète de déplacements commerciaux et d’achats de marchandises sur les axes Chine, Dubaï, Égypte et Turquie.",
+        "en": "End-to-end organization of business trips and merchandise sourcing along the China, Dubai, Egypt, and Turkey routes."
       }
     },
     {
@@ -105,6 +121,10 @@
       "name": {
         "fr": "Accompagnement personnalisé",
         "en": "Personalized assistance"
+      },
+      "description": {
+        "fr": "Suivi sur mesure depuis notre agence de Gbessia Cité de l’Air jusqu’à votre destination et votre retour.",
+        "en": "Tailored support from our Gbessia Cité de l’Air office all the way to your destination and safe return."
       }
     },
     {
@@ -112,6 +132,10 @@
       "name": {
         "fr": "Tourisme & loisirs",
         "en": "Tourism & leisure"
+      },
+      "description": {
+        "fr": "Séjours touristiques et circuits organisés pour particuliers, familles et groupes au Maroc, en Égypte, à Dubaï ou en Turquie.",
+        "en": "Curated leisure stays and guided itineraries for individuals, families, and groups in Morocco, Egypt, Dubai, or Turkey."
       }
     },
     {
@@ -119,6 +143,10 @@
       "name": {
         "fr": "Assurance voyage",
         "en": "Travel insurance"
+      },
+      "description": {
+        "fr": "Couverture médicale, bagages et rapatriement adaptée aux exigences des ambassades et de vos déplacements.",
+        "en": "Medical, baggage, and repatriation coverage tailored to embassy requirements and your trip."
       }
     },
     {
@@ -126,6 +154,10 @@
       "name": {
         "fr": "Omra",
         "en": "Umrah"
+      },
+      "description": {
+        "fr": "Organisation spirituelle et logistique de votre pèlerinage Omra avec encadrement, hébergement et vols inclus.",
+        "en": "Spiritual and logistical organization of your Umrah pilgrimage with dedicated guidance, accommodation, and flights."
       }
     }
   ],

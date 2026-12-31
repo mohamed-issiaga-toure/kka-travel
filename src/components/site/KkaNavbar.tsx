@@ -13,7 +13,7 @@ const locales: Locale[] = ["fr", "en"]
 const links = [
   { key: "home", href: "/" },
   // { key: "about", href: "/about" },
-  // { key: "services", href: "/services" },
+  { key: "services", href: "/services" },
   // { key: "booking", href: "/booking" },
   // { key: "blog", href: "/blog" },
   { key: "contact", href: "/contact" },

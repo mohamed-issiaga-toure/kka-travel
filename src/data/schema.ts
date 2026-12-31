@@ -22,6 +22,7 @@ const BusinessAxisSchema = z.object({
 const SiteServiceItemSchema = z.object({
   id: z.string(),
   name: LocalizedSchema,
+  description: LocalizedSchema,
 }).strict()
 
 export const SiteSchema = z.object({
@@ -245,6 +246,43 @@ export const MessagesSchema = z.object({
   services: z.object({
     eyebrow: z.string(),
     heading: z.string(),
+  }).strict(),
+  servicesPage: z.object({
+    hero: z.object({
+      trustBadge: z.string(),
+      headlineLine1: z.string(),
+      headlineLine2: z.string(),
+      subtitle: z.string(),
+      primaryCta: z.string(),
+      secondaryCta: z.string(),
+    }).strict(),
+    grid: z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      exploreLabel: z.string(),
+      loadingLabel: z.string(),
+    }).strict(),
+    defaultServiceDescription: z.string(),
+    process: z.object({
+      badge: z.string(),
+      title: z.string(),
+      subtitle: z.string(),
+      steps: z.array(
+        z.object({
+          number: z.string(),
+          title: z.string(),
+          description: z.string(),
+          iconKey: z.enum(["brief", "quote", "departure"]),
+        }).strict()
+      ),
+    }).strict(),
+    cta: z.object({
+      badge: z.string(),
+      title: z.string(),
+      subtitle: z.string(),
+      primaryLabel: z.string(),
+      whatsappLabel: z.string(),
+    }).strict(),
   }).strict(),
   booking: z.object({
     eyebrow: z.string(),

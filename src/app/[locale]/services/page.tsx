@@ -1,10 +1,14 @@
-// Page de présentation des services de l’agence.
+// Page de présentation des services de l’agence (Server Component).
 import type { Metadata } from "next"
-import { useLocale, useTranslations } from "next-intl"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { KkaLayout } from "@/components/site/KkaLayout"
-import { getServiceData } from "@/lib/queries"
+import { HeroService } from "@/components/site/hero-service"
+import { ServicesGrid, type ServiceCardItem } from "@/components/site/services-grid"
+import { ServicesProcess, type ProcessStepItem } from "@/components/site/services-process"
+import { ServicesCta } from "@/components/site/services-cta"
 import { getLocalizedMetadata } from "@/lib/localized-metadata"
-import type { Locale } from "@/data/schema"
+import siteData from "@/data/site.json"
+import { SiteSchema, type Locale } from "@/data/schema"
 
 export async function generateMetadata({
   params,
@@ -15,25 +19,83 @@ export async function generateMetadata({
   return getLocalizedMetadata(locale, "services")
 }
 
-export default function ServicesPage() {
-  const locale: Locale = useLocale() === "en" ? "en" : "fr"
-  const t = useTranslations("services")
-  const services = getServiceData()
+export default async function ServicesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  // Résolution sécurisée de la locale active pour next-intl
+  const { locale } = await params
+  const activeLocale: Locale = locale === "en" ? "en" : "fr"
+  setRequestLocale(activeLocale)
+
+  const t = await getTranslations({ locale: activeLocale, namespace: "servicesPage" })
+  const site = SiteSchema.parse(siteData)
+
+  // Mapping des services validés vers le format attendu par ServicesGrid (icônes résolues côté client via id)
+  const serviceCards: ServiceCardItem[] = site.services.map((service) => ({
+    id: service.id,
+    title: service.name[activeLocale],
+    description: service.description[activeLocale] ?? t("defaultServiceDescription"),
+  }))
+
+  const processSteps = t.raw("process.steps") as ProcessStepItem[]
+
+  // Préparation des liens localisés et du numéro WhatsApp principal
+  const contactHref = `/${activeLocale}/contact`
+  const primaryPhone = site.contacts.primaryPhones[0] ?? "+224 610 55 25 87"
 
   return (
     <KkaLayout>
-      <section className="container mx-auto max-w-7xl overflow-x-hidden px-4 py-12 sm:py-16 lg:py-24">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t("eyebrow")}</p>
-        <h1 className="mt-3 break-words font-display text-3xl font-extrabold sm:text-4xl lg:text-6xl">{t("heading")}</h1>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <article key={service.id} className="rounded-xl border border-border p-6">
-              <h2 className="font-display text-xl font-bold">{service.name[locale]}</h2>
-              <p className="mt-3 text-muted-foreground">{service.description[locale]}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="w-full overflow-x-hidden">
+        <HeroService
+          trustBadge={{ text: t("hero.trustBadge") }}
+          headline={{
+            line1: t("hero.headlineLine1"),
+            line2: t("hero.headlineLine2"),
+          }}
+          subtitle={t("hero.subtitle")}
+          buttons={{
+            primary: {
+              text: t("hero.primaryCta"),
+              href: contactHref,
+            },
+            secondary: {
+              text: t("hero.secondaryCta"),
+              href: "#services-grid",
+            },
+          }}
+        />
+
+        <ServicesGrid
+          services={serviceCards}
+          title={t("grid.title")}
+          subtitle={t("grid.subtitle")}
+          exploreLabel={t("grid.exploreLabel")}
+          loadingLabel={t("grid.loadingLabel")}
+        />
+
+        <ServicesProcess
+          badge={t("process.badge")}
+          title={t("process.title")}
+          subtitle={t("process.subtitle")}
+          steps={processSteps}
+        />
+
+        <ServicesCta
+          badge={t("cta.badge")}
+          title={t("cta.title")}
+          subtitle={t("cta.subtitle")}
+          primaryButton={{
+            label: t("cta.primaryLabel"),
+            href: contactHref,
+          }}
+          whatsappButton={{
+            label: t("cta.whatsappLabel"),
+            phone: primaryPhone,
+          }}
+        />
+      </div>
     </KkaLayout>
   )
 }
